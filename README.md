@@ -127,4 +127,4 @@ Third-party code, dependencies and external gene sets retain their respective te
 
 ## Citation
 
-Cite the software as **iRBD-PD-molecular-axis study team. iRBD-PD-molecular-axis, version 1.0.0**. Zenodo. [https://doi.org/10.5281/zenodo.25619352](https://doi.org/10.5281/zenodo.25619352). See [CITATION.cff](CITATION.cff) for software citation metadata.
+[Artimovič, Peter](https://orcid.org/0000-0003-4506-5425). *iRBD-PD-molecular-axis: whole-blood transcriptomic analyses in Parkinson's disease and isolated REM sleep behaviour disorder* (version 1.0.0) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.25619352](https://doi.org/10.5281/zenodo.25619352). See [CITATION.cff](CITATION.cff) for software citation metadata.
