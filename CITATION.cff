@@ -4,7 +4,9 @@ type: software
 title: 'iRBD-PD-molecular-axis: whole-blood transcriptomic analyses in Parkinson''s disease and isolated REM sleep behaviour
   disorder'
 authors:
-- name: iRBD-PD-molecular-axis study team
+- family-names: Artimovič
+  given-names: Peter
+  orcid: "https://orcid.org/0000-0003-4506-5425"
 version: 1.0.0
 doi: 10.5281/zenodo.25619352
 license: GPL-3.0-only
