@@ -1,6 +1,6 @@
 # iRBD-PD-molecular-axis
 
-Analysis code for *Transcriptomic heterogeneity and dynamics in isolated rapid eye movement sleep behaviour disorder*.
+Whole-blood RNA sequencing workflows for studying transcriptional variation and longitudinal changes in isolated REM sleep behaviour disorder and Parkinson’s disease.
 
 The study examines how whole-blood gene expression varies among 34 people with isolated REM sleep behaviour disorder (iRBD) and how it changes over time in 16 of them. Profiles from 20 healthy controls and 20 people with Parkinson’s disease define the reference axis. The molecular scores were not evaluated as predictors of phenoconversion.
 
@@ -125,4 +125,4 @@ Third-party code, dependencies and external gene sets retain their respective te
 
 ## Citation
 
-Cite the software as **iRBD-PD-molecular-axis study team. iRBD-PD-molecular-axis, version 1.0.0**. The [citation file](CITATION.cff) lists the associated manuscript and its authors separately from the software team.
+Cite the software as **iRBD-PD-molecular-axis study team. iRBD-PD-molecular-axis, version 1.0.0**. See [CITATION.cff](CITATION.cff) for software citation metadata.
