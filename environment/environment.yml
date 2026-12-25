@@ -1,0 +1,31 @@
+# environment.yml — Python environment for iRBD-PD-molecular-axis
+# Create with: conda env create -f environment.yml && conda activate rbd-axis
+name: rbd-axis
+channels: [conda-forge, bioconda, defaults]
+dependencies:
+  - python=3.11
+  - numpy=2.1
+  - pandas=2.3
+  - scipy=1.14
+  - scikit-learn=1.7
+  - statsmodels=0.14
+  - matplotlib=3.9
+  - seaborn=0.13
+  - openpyxl
+  - pyyaml
+  - pyarrow
+  # single-cell / regulon analyses
+  - scanpy=1.10
+  - decoupler=1.8          # TF-activity (ulm) scoring for the regulon screen
+  - anndata
+  # R interop for DESeq2 / fgsea / WGCNA steps (see environment/renv.lock)
+  - r-base=4.4
+  - r-renv
+  - bioconductor-deseq2
+  - bioconductor-fgsea
+  - bioconductor-tximport
+  - r-wgcna
+  - r-data.table
+  - bioconductor-apeglm
+  - bioconductor-limma
+  - bioconductor-edger

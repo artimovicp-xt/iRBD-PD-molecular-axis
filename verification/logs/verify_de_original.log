@@ -1,0 +1,30 @@
+PD_vs_HC: 38205 genes tested, 198 padj<0.05
+RBD_vs_HC: 38205 genes tested, 18 padj<0.05
+PD_vs_RBD: 38205 genes tested, 90 padj<0.05
+  the design formula contains one or more numeric variables with integer values,
+  specifying a model with increasing fold change for higher values.
+  did you mean for this to be a factor? if so, first convert
+  this variable to a factor using the factor() function
+  the design formula contains one or more numeric variables that have mean or
+  standard deviation larger than 5 (an arbitrary threshold to trigger this message).
+  Including numeric variables with large mean can induce collinearity with the intercept.
+  Users should center and scale numeric variables in the design to improve GLM convergence.
+sens_cov_PD_vs_HC: FDR<0.05 = 181
+sens_cov_RBD_vs_HC: FDR<0.05 = 1
+  the design formula contains one or more numeric variables with integer values,
+  specifying a model with increasing fold change for higher values.
+  did you mean for this to be a factor? if so, first convert
+  this variable to a factor using the factor() function
+  the design formula contains one or more numeric variables that have mean or
+  standard deviation larger than 5 (an arbitrary threshold to trigger this message).
+  Including numeric variables with large mean can induce collinearity with the intercept.
+  Users should center and scale numeric variables in the design to improve GLM convergence.
+sens_out_PD_vs_HC: FDR<0.05 = 187
+sens_out_RBD_vs_HC: FDR<0.05 = 8
+WS1 done.
+There were 23 warnings (use warnings() to see them)
+PD_vs_HC   archived= 198 rerun= 198 membership_identical=TRUE baseMean_max_abs_diff=0 padj_max_rel_diff_sig=5.5e-11 padj_max_rel_diff_full=2.14e-06
+RBD_vs_HC  archived=  18 rerun=  18 membership_identical=TRUE baseMean_max_abs_diff=0 padj_max_rel_diff_sig=1.67e-05 padj_max_rel_diff_full=1.67e-05
+PD_vs_RBD  archived=  90 rerun=  90 membership_identical=TRUE baseMean_max_abs_diff=0 padj_max_rel_diff_sig=0.00089 padj_max_rel_diff_full=0.00089
+VERIFY_DE: PASS (exact reproduction)
+EXIT=0

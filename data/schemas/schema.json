@@ -1,0 +1,31 @@
+{
+  "description": "Canonical input/output schemas for the iRBD-PD-molecular-axis package. All scripts validate against these shapes; deviations abort with an assertion.",
+  "inputs": {
+    "counts_combined_raw.csv": {
+      "shape": "genes x samples (genes as row index)",
+      "index": "Ensembl gene_id WITH version suffix (ENSG00000181467.9 style)",
+      "columns": "90 sample columns matching metadata row names (synthetic-demo example: 'SYN001-S1_L001')",
+      "values": "raw integer estimated gene-level counts (Salmon/tximport), not normalised",
+      "notes": "12.6 MB original; 2 iRBD samples were excluded upstream by sample-level QC before this table was produced"
+    },
+    "metadata_combined_clean.csv": {
+      "shape": "samples x columns, row index = sample_id matching counts columns",
+      "required_columns": ["patient_id", "group", "timepoint", "source_dataset", "sex", "age", "diagnosis"],
+      "group_values": ["HC", "RBD", "PD"],
+      "notes": "92 rows / 76 patients as shipped; analysis scripts MUST restrict to the 90-sample analysis set (74 participants) before counting"
+    },
+    "gene_sets/locked_signatures.csv": {
+      "columns": ["gene", "symbol", "direction", "en_nonzero_freq", "abs_mean_coef", "signature", "evidence_source"],
+      "index_key": "md5 8a5a60cfab807e9bb49642dfeb7f399c (original file)",
+      "signatures": 9
+    }
+  },
+  "outputs": {
+    "axis/oof_positions.csv": {"rows": "40 dev subjects x 5 repeats x 6 representations", "columns": ["subject", "group", "repeat", "fold", "representation", "oof_score", "axis_position"]},
+    "axis/fold_diagnostics.json": {"rows": 25, "per_fold": ["repeat", "fold", "n_genes", "design_rank", "cond_num", "identifiable", "params"]},
+    "projection/rbd_projection_all_fits.csv": {"rows": "50 iRBD x 6 repr x 25 folds", "columns": ["subject", "patient_id", "timepoint", "repeat", "fold", "representation", "axis_position"]},
+    "panel/locked_panel_manifest.json": {"content": "final 6-gene panel with md5 lock"},
+    "de/*_DESeq2_full.csv": {"columns": ["gene_id", "baseMean", "log2FC", "lfcSE", "log2FC_shrunk", "stat", "pvalue", "padj"]},
+    "pathway/fgsea_*.csv": {"columns": ["pathway", "NES", "size", "pval", "padj_BH", "contrast", "leadingEdge"]}
+  }
+}

@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: Please cite this software version and the associated manuscript when using the code.
+type: software
+title: 'iRBD-PD-molecular-axis: whole-blood transcriptomic analyses in Parkinson''s disease and isolated REM sleep behaviour
+  disorder'
+authors:
+- name: iRBD-PD-molecular-axis study team
+version: 1.0.0
+license: GPL-3.0-only
+repository-code: "https://github.com/artimovicp-xt/iRBD-PD-molecular-axis"
+keywords:
+- RNA-seq
+- whole blood
+- Parkinson disease
+- isolated REM sleep behaviour disorder
+- longitudinal analysis
+references:
+- type: unpublished
+  title: Transcriptomic heterogeneity and dynamics in isolated rapid eye movement sleep behaviour disorder
+  authors:
+  - family-names: Artimovič
+    given-names: Peter
+  - family-names: Kulcsárová
+    given-names: Kristina
+  - family-names: Kľoc
+    given-names: Marek
+  - family-names: Feketeová
+    given-names: Eva
+  - family-names: Maretta
+    given-names: Milan
+  - family-names: Christová
+    given-names: Petronela
+  - family-names: Žecová
+    given-names: Barbora
+  - family-names: Kerpčárová
+    given-names: Ema
+  - family-names: Ostrožovičová
+    given-names: Miriama
+  - family-names: Švecová
+    given-names: Monika
+  - family-names: Orkuty
+    given-names: Štefan
+  - family-names: Papiková
+    given-names: Jana
+  - family-names: Škorvánek
+    given-names: Matej
+  - family-names: Rabajdová
+    given-names: Miroslava

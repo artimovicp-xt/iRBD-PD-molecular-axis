@@ -1,0 +1,29 @@
+Warning messages:
+1: package ‘DESeq2’ was built under R version 4.4.3 
+2: package ‘matrixStats’ was built under R version 4.4.3 
+3: package ‘apeglm’ was built under R version 4.4.3 
+PD_vs_HC: 38205 genes tested, 198 padj<0.05
+RBD_vs_HC: 38205 genes tested, 18 padj<0.05
+PD_vs_RBD: 38205 genes tested, 90 padj<0.05
+  the design formula contains one or more numeric variables with integer values,
+  specifying a model with increasing fold change for higher values.
+  did you mean for this to be a factor? if so, first convert
+  this variable to a factor using the factor() function
+  the design formula contains one or more numeric variables that have mean or
+  standard deviation larger than 5 (an arbitrary threshold to trigger this message).
+  Including numeric variables with large mean can induce collinearity with the intercept.
+  Users should center and scale numeric variables in the design to improve GLM convergence.
+sens_cov_PD_vs_HC: FDR<0.05 = 181
+sens_cov_RBD_vs_HC: FDR<0.05 = 1
+  the design formula contains one or more numeric variables with integer values,
+  specifying a model with increasing fold change for higher values.
+  did you mean for this to be a factor? if so, first convert
+  this variable to a factor using the factor() function
+  the design formula contains one or more numeric variables that have mean or
+  standard deviation larger than 5 (an arbitrary threshold to trigger this message).
+  Including numeric variables with large mean can induce collinearity with the intercept.
+  Users should center and scale numeric variables in the design to improve GLM convergence.
+sens_out_PD_vs_HC: FDR<0.05 = 187
+sens_out_RBD_vs_HC: FDR<0.05 = 8
+WS1 done.
+There were 20 warnings (use warnings() to see them)

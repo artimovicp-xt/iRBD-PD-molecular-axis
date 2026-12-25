@@ -1,0 +1,144 @@
+# analysis_parameters.yaml — original analytical parameters, transcribed from the
+# archived analysis records (reports/methods.md, panel_lib.py constants, fold
+# diagnostics, locked manifests). RECONSTRUCTED compilation: values are copied
+# verbatim from the archived records; nothing was re-tuned.
+
+seed: 20260915
+
+cohort:
+  groups: [HC, RBD, PD]            # DESeq2 reference level: HC
+  development_groups: [HC, PD]     # discovery restricted to 40 baseline HC+PD
+  n_development_samples: 40
+  n_irbd_index: 34                 # analytical T0: first valid sample per iRBD participant
+  n_paired: 16                     # analytical T1: second valid sample
+  n_post_conversion: 3
+  total_samples: 90
+  excluded_for_missing_counts: 2   # iRBD baseline samples excluded before analysis
+
+differential_expression:
+  tool: DESeq2
+  design: "~ source_dataset + group"
+  reference_level: HC
+  contrasts: [PD_vs_HC, RBD_vs_HC, PD_vs_RBD]
+  alpha: 0.05
+  sensitivity_design: "~ source_dataset + group + age + sex"   # n=34 index samples, RBD vs HC
+  prefilter: "counts >= 10 in >= 20% of samples"               # applied in the agesex sensitivity model
+
+pathway:
+  tool: fgsea
+  universe: "all genes ranked by the DESeq2 contrast statistic"
+  pathways: "Reactome + Hallmark (msigdb), merged; min size 10, max size 600 (archived q1 record); 1,488 pathways tested in total"
+  bh_within_contrast: true
+
+programmes:
+  n_programmes: 12
+  definitions: "locked Hallmark/Reactome gene sets (frozen programmes.py definitions)"
+  test_cross_sectional: "Mann-Whitney PD vs HC, BH across 12-programme family"
+  # NOTE: this 12-programme cross-sectional configuration record is
+  # DISTINCT from the 9-programme frozen longitudinal family (frozen_programmes.json:
+  # PD_molecular_state + 8 modules) implemented by the shipped scoring chain
+  # (src/05_programmes) and verified in the manifest; do not conflate the two families.
+  test_axis: "Spearman vs axis position, BH across 12-programme family"
+  longitudinal_family: 9        # 9 PD-oriented programmes frozen before follow-up interpretation
+  longitudinal_test: "two-sided exact Wilcoxon signed-rank; BH across 9-programme family"
+
+axis_pipeline:
+  outer_cv: "StratifiedKFold(5) x 5 repeats, identical outer splits across all representations"
+  held_out_per_fold: {HC: 4, PD: 4}
+  preprocessing:
+    gene_eligibility: "counts >= 10 in >= 20% of training samples"
+    variance_filter: "VST > 0.05"
+    nuisance_model: "per-gene OLS expression ~ diagnosis + source + sex; subtract source+sex components only"
+    design_condition_number: 1.4
+    scaling: "training-fold z-scaling"
+    orientation: "HC -> PD (HC=0, PD=1)"
+    blind_vst: "DESeq2 VST (design ~1) computed once on all 90 samples (label-blind)"
+    # CAVEAT: this label-blind global-VST setting is the HISTORICAL
+    # sensitivity representation only. The shipped CONFIRMATORY pipeline
+    # (src/06_axis_pipeline/run_axis_pipeline.py) deliberately diverges: VST and
+    # the variance filter are computed on TRAINING samples per fold and applied
+    # frozen to held-out samples. The global-VST variant is segregated in
+    # src/06b_axis_sensitivity/ and is NOT confirmatory; do not reproduce the
+    # confirmatory results from this setting.
+  representations:
+    elastic_net_logit: {C: [0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0], l1_ratio: [0.1, 0.5, 0.9], inner_cv: 4, solver: saga, max_iter: 3000}
+    linear_svm: {C: [0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0]}
+    supervised_pca: {screen_top_fraction: [0.25, 0.5, 0.75], components: [1, 2, 3, 4, 5], select_by: "inner point-biserial"}
+    sparse_pls: {n_comp: [1, 2], lambda_quantile: [0.90, 0.95, 0.99], method: "NIPALS soft-thresholded"}
+    unsupervised_pca: {components: [1, 2, 3, 4, 5], select_by: "inner point-biserial"}
+    nmf: {k: [2, 3], selection: "half-split Hungarian-matched cosine stability", top_variable_genes: 5000, sensitivity_only: true}
+  axis_position: "(score - median_HC_train) / (median_PD_train - median_HC_train)"
+  consensus_rule: "median pairwise cross-representation Spearman >= 0.7 (primary-axis fallback on failure)"
+  locked_axis: "elastic-net logit OOF positions, per-subject median across the 25 fold models (HC=0 / PD=1 anchored)"
+  validation_axis: "linear SVM, per-subject Spearman vs primary 0.961"
+  final_v90_run_consensus: 0.694   # consensus not met (0.746 on VST-71); pre-specified fallback used
+
+panel:
+  evidence_stage_en: {C: 0.03, l1_ratio: 0.1}   # pre-specified modal fold values
+  evidence_composite: "EN selection frequency + multi-method ranks + ExtraTrees permutation importance + kBest comparator"
+  redundancy_collapse: "|Spearman| >= 0.80 greedy"
+  parent_panel_size: 12
+  compact_sizes: [6, 7, 8]
+  qualification: {cliff_delta_spearman: "inner-Jaccard within 0.10 of 12-gene parent stability"}
+  primary_permutation_endpoint: "median repeated out-of-fold Cliff's delta of the 12-gene parent panel"
+  permutation: {n: 500, type: "Freedman-Lane residual (y ~ source + sex)", empirical_p_formula: "(1 + #{null >= obs}) / 501"}
+  sensitivity_permutation: {n: 100, representation: "global VST"}
+  random_panels: {n: 1000, matched: "expression, variance, detection deciles", families: 2}
+  md5_lock: "panel locked (md5) before external scoring"
+  final_compact_panel: [LRP1, SIGLEC14, EGR1, ADAMTSL4, HLA-DRB1, IRS2]
+  scoring_chain: "median-of-ratios reference -> normalise -> log2(norm+1) -> frozen nuisance subtraction -> frozen z-scaling -> mean(sign * z)"
+
+projection:
+  target: "all 50 iRBD-arm samples (34 T0 + 16 T1), 25 fold models x 6 representations"
+  summary: "per-sample median across the 25 elastic-net fold models (axis_position_iRBD_median25)"
+
+longitudinal:
+  n_pairs: 16
+  interval_definition: "calendar years between T0 and T1 collection dates"
+  interval_median: 3.52
+  interval_iqr: [2.39, 5.94]
+  tests: "two-sided exact Wilcoxon signed-rank; sign-test sensitivity; BH across 9-programme family"
+  converters: "described, not modelled (3 post-conversion T1 samples included in primary n=16)"
+
+clinical_associations:
+  family: "8 prespecified tests, BH"
+  variables: [MDS_UPDRS_III, MoCA, NMSS_item26, RBDSQ, log_Lewis_ratio_total_2019]
+  outcomes: [axis_position, compact6_reconstructed]
+  adjusted_models: "age + sex standardised coefficients with 95% CI"
+
+deconvolution:
+  methods: [DWLS, BayesPrism]
+  reference: "single-cell reference; primary + platelet-excluded (tier B1) + marker-masked (tier B2)"
+  platelet_markers: [PF4, PPBP, TUBB1, GP9, PF4V1, GNG11]
+  cohort_note: "executed on the 71-sample baseline dataset (31 baseline-sequenced iRBD participants)"
+  bh_family: "modelled cell populations"
+
+singlecell_localisation:
+  datasets: {A: "public PBMC dataset, 24 donors, 78,876 cells after QC", B: "GSE223138 (2 HC, 2 early-PD, 2 advanced-PD)"}
+  test: "donor-by-cell-type pseudobulk; rank-biserial / Mann-Whitney; BH across signature-by-cell-type family"
+  n_tests: 48
+
+regulons:
+  families: [CollecTRI, DoRothEA]
+  method: "pseudobulk per donor x cell type -> ulm TF activity -> donor-level PD-vs-HC -> BH within family"
+  eligibility: {min_targets: 15, min_donors_per_group: 5}
+  n_tests: 5376
+
+external_validation:
+  - {accession: "GSE165082", platform: "RNA-seq", role: "external panel-score validation"}
+  - {accession: "GSE72267", platform: "Affymetrix microarray", role: "external panel-score validation"}
+
+upstream_preprocessing:
+  fastqc: "v0.12.1"
+  fastp: "v1.0.1"
+  star: {version: "v2.7.11b", mode: "two-pass", reference: "GRCh38"}
+  salmon: {version: "v1.10.3", gc_bias_correction: true}
+  tximport: "gene-level estimated counts"
+  multiqc: "v1.34"
+  annotation: "one-to-one Ensembl gene-to-symbol mapping"
+
+excluded_genes:
+  ig_tcr_variable_segments: true
+  globin_haemoglobin: true
+  mitochondrial_ribosomal_rna: true
+  platelet_markers: [PF4, PPBP, TUBB1, GP9, PF4V1, GNG11]

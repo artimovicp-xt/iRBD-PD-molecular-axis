@@ -1,0 +1,26 @@
+# participant data and derived artefacts — never commit
+data/original/
+outputs/
+outputs_demo/
+verification/report*.json
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.log
+*.Rout
+.Rproj.user/
+# large external gene sets (fetch separately; see config/gene_sets/README.md)
+config/gene_sets/*.gmt
+config/gene_sets/*.gmt.gz
+config/gene_sets/*.csv
+# ORIGINAL archived scripts containing participant-id literals are NOT kept in
+# this repository tree at all; they live in the private analytical archive.
+# Only the de-identified publication copies (.release.py) are tracked.
+
+.env
+.env.*
+*.xlsx
+*.RData
+*.rds
+outputs_*/
+!verification/logs/*.log

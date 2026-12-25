@@ -1,0 +1,21 @@
+{
+  "R": {
+    "Version": "4.4.2",
+    "Repositories": [ { "Name": "CRAN", "URL": "https://cloud.r-project.org" },
+                      { "Name": "Bioconductor", "URL": "https://bioconductor.org" } ]
+  },
+  "Packages": {
+    "DESeq2":     { "Package": "DESeq2",     "Version": "1.46.0", "Source": "Bioconductor", "Repository": "https://bioconductor.org" },
+    "fgsea":      { "Package": "fgsea",      "Version": "1.32.2", "Source": "Bioconductor", "Repository": "https://bioconductor.org" },
+    "tximport":   { "Package": "tximport",   "Version": "1.34.0", "Source": "Bioconductor", "Repository": "https://bioconductor.org" },
+    "limma":      { "Package": "limma",      "Version": "3.62.1", "Source": "Bioconductor", "Repository": "https://bioconductor.org" },
+    "edgeR":      { "Package": "edgeR",      "Version": "4.4.0",  "Source": "Bioconductor", "Repository": "https://bioconductor.org" },
+    "Matrix":     { "Package": "Matrix",     "Version": "1.7-6",  "Source": "CRAN" },
+    "BiocManager":{ "Package": "BiocManager","Version": "1.30.27","Source": "CRAN" },
+    "WGCNA":      { "Package": "WGCNA",      "Version": "1.33",   "Source": "CRAN",
+                    "Note": "Version as documented in the analysis records; install with install.packages('WGCNA'). Availability in the verification environment is recorded in verification_manifest.tsv." },
+    "BayesPrism": { "Package": "BayesPrism", "Version": "2.1.1",  "Source": "GitHub",
+                    "GithubRepo": "BayesPrism", "GithubUsername": "Danko-Lab",
+                    "Note": "install via remotes::install_github('Danko-Lab/BayesPrism'); version per archived analysis records" }
+  }
+}
