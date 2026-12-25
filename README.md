@@ -1,5 +1,7 @@
 # iRBD-PD-molecular-axis
 
+[![DOI](https://zenodo.org/badge/github/1510713324.svg)](https://doi.org/10.5281/zenodo.25619351)
+
 Whole-blood RNA sequencing workflows for studying transcriptional variation and longitudinal changes in isolated REM sleep behaviour disorder and Parkinson’s disease.
 
 The study examines how whole-blood gene expression varies among 34 people with isolated REM sleep behaviour disorder (iRBD) and how it changes over time in 16 of them. Profiles from 20 healthy controls and 20 people with Parkinson’s disease define the reference axis. The molecular scores were not evaluated as predictors of phenoconversion.
@@ -125,4 +127,4 @@ Third-party code, dependencies and external gene sets retain their respective te
 
 ## Citation
 
-Cite the software as **iRBD-PD-molecular-axis study team. iRBD-PD-molecular-axis, version 1.0.0**. See [CITATION.cff](CITATION.cff) for software citation metadata.
+Cite the software as **iRBD-PD-molecular-axis study team. iRBD-PD-molecular-axis, version 1.0.0**. Zenodo. [https://doi.org/10.5281/zenodo.25619352](https://doi.org/10.5281/zenodo.25619352). See [CITATION.cff](CITATION.cff) for software citation metadata.
