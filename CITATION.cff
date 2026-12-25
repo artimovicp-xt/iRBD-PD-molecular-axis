@@ -6,6 +6,7 @@ title: 'iRBD-PD-molecular-axis: whole-blood transcriptomic analyses in Parkinson
 authors:
 - name: iRBD-PD-molecular-axis study team
 version: 1.0.0
+doi: 10.5281/zenodo.25619352
 license: GPL-3.0-only
 repository-code: "https://github.com/artimovicp-xt/iRBD-PD-molecular-axis"
 keywords:
