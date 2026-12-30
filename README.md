@@ -4,14 +4,14 @@
 
 Whole-blood RNA sequencing workflows for studying transcriptional variation and longitudinal changes in isolated REM sleep behaviour disorder and Parkinson’s disease.
 
-The study examines how whole-blood gene expression varies among 34 people with isolated REM sleep behaviour disorder (iRBD) and how it changes over time in 16 of them. Profiles from 20 healthy controls and 20 people with Parkinson’s disease define the reference axis. The molecular scores were not evaluated as predictors of phenoconversion.
+The study examines how whole-blood gene expression varies among 34 people with isolated REM sleep behaviour disorder (iRBD) and how it changes over time in 16 of them. Profiles from 20 healthy controls and 20 people with Parkinson’s disease define the reference axis. The analyses focus on molecular heterogeneity and longitudinal transcriptional changes in iRBD, without assessing individual phenoconversion risk.
 
 **Version 1.0.0**
 
 ## Start here
 
 - [Match figures and tables to scripts](docs/manuscript_code_map.md)
-- [Review the evidence for each result](verification/verification_manifest.tsv) and [interpret the verification labels](REPRODUCIBILITY.md)
+- Explore [analytical results](verification/verification_manifest.tsv) and [reproducibility documentation](REPRODUCIBILITY.md)
 - [Identify original and reconstructed scripts](PROVENANCE.md)
 - [Set up the environment](#requirements) and [run the synthetic example](#execution)
 
@@ -32,7 +32,7 @@ conda activate rbd-axis
 python run_analysis.py --mode demo --stages cohort
 ```
 
-The cohort example uses the included synthetic inputs. Expect 90 samples from 74 synthetic participants. The R version inventory in `environment/renv.lock` documents selected packages and does not guarantee a complete environment restore.
+The cohort example uses the included synthetic inputs. Expect 90 samples from 74 synthetic participants. Selected R package versions are documented in `environment/renv.lock`. Additional dependencies may require manual installation.
 
 ## Execution
 
@@ -42,7 +42,7 @@ Run the synthetic workflow from the repository root with the Python and R depend
 python run_analysis.py --mode demo
 ```
 
-The demo writes to `outputs_demo/`. To run selected stages, pass a comma-separated list in dependency order, for example `--stages cohort,de,pathway`. See `python run_analysis.py --help` for the full list. A successful exit confirms that the selected commands completed. Restricted analyses may skip computations in demo mode.
+The demo writes to `outputs_demo/`. To run selected stages, pass a comma-separated list in dependency order, for example `--stages cohort,de,pathway`. See `python run_analysis.py --help` for the full list. The synthetic demonstration covers workflow stages compatible with the example data. Analyses requiring controlled inputs are skipped where applicable.
 
 ## Manuscript results and supporting code
 
@@ -56,7 +56,7 @@ The **cross-sectional analysis** included 74 participants (20 HC, 20 PD and 34 i
 | WGCNA modules and module–axis associations (MEpink, MEbrown) | [`src/04_wgcna/run_wgcna.R`](src/04_wgcna/run_wgcna.R) construction; archived modules |
 | Molecular-state axis (repository refit versus stored reference) | [`src/06_axis_pipeline/run_axis_pipeline.py`](src/06_axis_pipeline/run_axis_pipeline.py) |
 | Global-VST sensitivity axis + 100 permutations (P = 0.0099) | [`src/06b_axis_sensitivity/`](src/06b_axis_sensitivity/) |
-| 12-gene parent panel + 500 permutations (strict exceedance P = 0.010, inclusive sensitivity analysis with one floating-point step of tolerance, P = 0.016) | [`src/07_panel/`](src/07_panel/) |
+| 12-gene parent panel and permutation testing (500 permutations, P = 0.010; sensitivity analysis P = 0.016) | [`src/07_panel/`](src/07_panel/) |
 | Locked six-gene panel (LRP1, SIGLEC14, EGR1, HLA-DRB1, IRS2, ADAMTSL4) | [`src/07_panel/panel_lib.py`](src/07_panel/panel_lib.py) + locked manifest |
 | Frozen projection of 50 iRBD samples | [`src/08_projection/project_irbd.py`](src/08_projection/project_irbd.py) |
 | Longitudinal axis and programme change (16 pairs) | [`src/09_longitudinal/`](src/09_longitudinal/) |
@@ -70,24 +70,13 @@ The **cross-sectional analysis** included 74 participants (20 HC, 20 PD and 34 i
 - **Panel selection.** The 500 permutations evaluate the 12-gene parent panel. The six-gene panel uses a separate reconstructed scoring procedure with cohort-specific standardisation and fixed signs.
 - **Direct classification.** The [HC versus iRBD classifier](src/06_axis_pipeline/classifier_taskspecific_n34.py) addresses a separate question from projection onto the HC–PD axis.
 
-## Reading the verification files
+## Reproducibility and validation
 
-The [manifest](verification/verification_manifest.tsv) lists the reference results, comparison criteria and outcomes. [Individual checks](verification/verification_results.tsv) also cover alternative model fits. See the [baseline DE verification log](verification/logs/verify_de_original.log) for the 198-gene result.
+The [verification manifest](verification/verification_manifest.tsv) summarises reference results, comparison criteria and reproducibility assessments. [Individual verification results](verification/verification_results.tsv) and supporting logs are available in the [verification directory](verification/).
 
-Archived out-of-fold predictions for 40 participants across five repeats gave an HC–PD AUC of 0.82–0.87 and Cliff’s δ of 0.64–0.74 for the confirmatory axis. The repository refit is a separate reconstruction.
+The [reproducibility guide](REPRODUCIBILITY.md) describes the transcriptional axis, alternative model implementations, longitudinal scoring and permutation testing.
 
-**Figure 1C** reports two Spearman correlations.
-
-- **Left, preprocessing.** Confirmatory and stored axis positions were compared across 200 participant–repeat observations (ρ = 0.92). The stored analysis used a label-blind variance-stabilising transformation across all 90 profiles for variance filtering.
-- **Right, model choice.** Elastic-net and linear SVM scores were compared across 40 participants using each participant’s median score across repeats (ρ = 0.961).
-
-**Supplementary Table 9** reports changes on the stored axis, including one reconstructed projection. Programme–axis correlations use a separate reconstructed scale.
-
-Across the 16 pairs, the correlation between **Stored axis Δ** and the sampling interval was ρ = −0.16 (P = 0.55). The reconstructed changes gave ρ = −0.21 (P = 0.42).
-
-The [parent-panel permutation check](verification/verify_panel_derivation.py) reports both conventions because three stored null statistics are indistinguishable from the observed value within numerical precision.
-
-The optional `verification/verify_reruns.py` compares selected private outputs. Set `RBD_Q1_ARCHIVE`, `RBD_AXIS_ARCHIVE` and `RBD_SCORE_FILE` to the study archive directory, axis archive directory and analysis score CSV, respectively. Supply the regenerated directory with `--regen`. New checks go to `outputs/verification_results.tsv`.
+The [provenance guide](PROVENANCE.md) documents archived and reconstructed analytical workflows.
 
 ## Controlled inputs
 
@@ -111,13 +100,13 @@ For panel selection, set `RBD_PANEL_DIR` to the directory containing `full_gene_
 
 ## Separate analyses and controlled inputs
 
-The orchestrator uses the 74-participant frame for cross-sectional DE (34 index iRBD samples). Run the 71-baseline analysis separately for the reported PD versus HC result (198 genes). From the repository root, set `RBD_DATA_DIR` to the controlled folder containing `counts_combined_raw.csv`, `metadata_combined_clean.csv` and `metadata_baseline_only.csv`. The script also runs the outlier sensitivity analysis. To complete the script, set `RBD_DROP_SAMPLES` privately to the two exact baseline sample IDs separated by a comma.
+The orchestrator uses the 74-participant frame for cross-sectional DE (34 index iRBD samples). Run the 71-baseline analysis separately for the reported PD versus HC result (198 genes). From the repository root, set `RBD_DATA_DIR` to the controlled folder containing `counts_combined_raw.csv`, `metadata_combined_clean.csv` and `metadata_baseline_only.csv`. The script also runs the outlier sensitivity analysis. Outlier exclusion is configured through `RBD_DROP_SAMPLES`, using two comma-separated sample identifiers.
 
 ```bash
 RBD_OUT_DIR=outputs/original_de Rscript src/02_differential_expression/deseq2_original_71baseline.R
 ```
 
-The longitudinal archive scripts also require private mappings via `RBD_ID_PREFIX`, `RBD_SPECIAL_CASE_ID` and `RBD_CONVERTERS`. Keep participant-level outputs, logs and local configuration outside version control. The synthetic demo runs without those mappings.
+Longitudinal analyses require cohort-specific configuration via `RBD_ID_PREFIX`, `RBD_SPECIAL_CASE_ID` and `RBD_CONVERTERS`. The synthetic demonstration runs independently of these settings.
 
 ## Licence
 
